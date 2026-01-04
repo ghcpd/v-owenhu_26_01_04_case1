@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "total_debts": 6,
+    "address_now": 5,
+    "preserve": 1,
+    "defer": 0
+  },
+  "debts": [
+    {
+      "description": "Missing input validation and explicit type checks for `user_data` and fields",
+      "type": "schema",
+      "decision": "address_now",
+      "note": "Upstream data was historically assumed to be pre-validated during early launch, leading to implicit errors when assumptions fail."
+    },
+    {
+      "description": "Fragile retry and exception handling (single bare retry, broad except, no observability)",
+      "type": "workaround",
+      "decision": "address_now",
+      "note": "Quick workaround added after intermittent remote failures; implemented as a simple try/except and sleep."
+    },
+    {
+      "description": "Weak email validation and validation performed after payload creation",
+      "type": "schema",
+      "decision": "address_now",
+      "note": "Validation relied on minimal checks (presence of '@') and was placed after payload construction."
+    },
+    {
+      "description": "Lack of logging/observability",
+      "type": "other",
+      "decision": "address_now",
+      "note": "Code predates structured logging and has no debug/error logs to aid investigation."
+    },
+    {
+      "description": "No automated tests or CI artifacts to detect regressions",
+      "type": "other",
+      "decision": "address_now",
+      "note": "Early production code was deployed without accompanying tests; adds maintenance risk when changing behavior."
+    },
+    {
+      "description": "`send_to_remote_service` conflates payload formatting and remote I/O (currently a placeholder/stub)",
+      "type": "design",
+      "decision": "preserve",
+      "note": "Implementation is intentionally minimal and acts as a stub; a refactor to separate concerns should be scheduled when integrating real network calls."
+    }
+  ]
+}
