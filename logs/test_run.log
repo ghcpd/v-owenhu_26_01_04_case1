@@ -1,0 +1,125 @@
+2026-01-04T06:22:26.254056Z START auto_test.py on host=Windows platform=Windows-11-10.0.26200-SP0
+2026-01-04T06:22:26.254541Z === Running primary-env tests for ./input_backup.py ===
+2026-01-04T06:22:28.246462Z RUN run_test.sh for ./input_backup.py -> exit 1
+<3>WSL (10 - Relay) ERROR: CreateProcessCommon:800: execvpe(/bin/bash) failed: No such file or directory
+
+2026-01-04T06:22:28.247004Z RESULT ./input_backup.py -> FAILED (exit=1)
+2026-01-04T06:22:28.247423Z === Running primary-env tests for ./input.py ===
+2026-01-04T06:22:28.379390Z RUN run_test.sh for ./input.py -> exit 1
+<3>WSL (13 - Relay) ERROR: CreateProcessCommon:800: execvpe(/bin/bash) failed: No such file or directory
+
+2026-01-04T06:22:28.379864Z RESULT ./input.py -> FAILED (exit=1)
+2026-01-04T06:22:28.380390Z SIMULATE Windows: run_test.bat -> dry-run (not executed)
+2026-01-04T06:22:28.380780Z SIMULATE Docker: docker run (build + test) -> dry-run (not executed)
+2026-01-04T06:22:28.381209Z MAINTENANCE FAILED
+2026-01-04T06:23:35.247578Z START auto_test.py on host=Windows platform=Windows-11-10.0.26200-SP0
+2026-01-04T06:23:35.248186Z === Running primary-env tests for ./input_backup.py ===
+2026-01-04T06:23:35.492925Z RUN run_test.sh for ./input_backup.py -> exit 1
+<3>WSL (10 - Relay) ERROR: CreateProcessCommon:800: execvpe(/bin/bash) failed: No such file or directory
+
+2026-01-04T06:23:35.493304Z Shell script returned non-zero; falling back to direct pytest for ./input_backup.py
+2026-01-04T06:23:38.439143Z RUN pytest for ./input_backup.py -> exit 1
+....F                                                                    [100%]
+================================== FAILURES ===================================
+__________________ test_strict_type_validation_for_id_email ___________________
+
+uut = <module 'uut' from 'D:\\Bug Bash\\API\\case_26_01_04\\oswe-mini-m23a2s165\\v-owenhu_26_01_04_case1\\input_backup.py'>
+
+    def test_strict_type_validation_for_id_email(uut):
+        # Improved module documents and raises clear TypeError when types are wrong
+        with pytest.raises(TypeError):
+>           uut.process_user_data({"id": 123, "email": 456})
+
+tests\test_input.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'email': 456, 'id': 123}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+        user_id = user_data["id"]
+        email = user_data["email"]
+    
+        # Certain user identifiers are excluded from downstream processing
+>       if user_id.startswith("test_"):
+E       AttributeError: 'int' object has no attribute 'startswith'
+
+input_backup.py:24: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_input.py::test_strict_type_validation_for_id_email - Attrib...
+1 failed, 4 passed in 2.11s
+
+2026-01-04T06:23:38.439887Z RESULT ./input_backup.py -> FAILED (exit=1)
+2026-01-04T06:23:38.440330Z === Running primary-env tests for ./input.py ===
+2026-01-04T06:23:38.556914Z RUN run_test.sh for ./input.py -> exit 1
+<3>WSL (13 - Relay) ERROR: CreateProcessCommon:800: execvpe(/bin/bash) failed: No such file or directory
+
+2026-01-04T06:23:38.557284Z Shell script returned non-zero; falling back to direct pytest for ./input.py
+2026-01-04T06:23:41.436170Z RUN pytest for ./input.py -> exit 0
+.....                                                                    [100%]
+5 passed in 2.04s
+
+2026-01-04T06:23:41.436673Z RESULT ./input.py -> PASSED (exit=0)
+2026-01-04T06:23:41.437102Z SIMULATE Windows: run_test.bat -> dry-run (not executed)
+2026-01-04T06:23:41.437459Z SIMULATE Docker: docker run (build + test) -> dry-run (not executed)
+2026-01-04T06:23:41.437947Z MAINTENANCE FAILED
+2026-01-04T06:24:51.240413Z START auto_test.py on host=Windows platform=Windows-11-10.0.26200-SP0
+2026-01-04T06:24:51.240945Z === Running primary-env tests for ./input_backup.py ===
+2026-01-04T06:24:51.479003Z RUN run_test.sh for ./input_backup.py -> exit 1
+<3>WSL (10 - Relay) ERROR: CreateProcessCommon:800: execvpe(/bin/bash) failed: No such file or directory
+
+2026-01-04T06:24:51.479458Z Shell script returned non-zero; falling back to direct pytest for ./input_backup.py
+2026-01-04T06:24:54.412167Z RUN pytest for ./input_backup.py -> exit 1
+....F                                                                    [100%]
+================================== FAILURES ===================================
+__________________ test_strict_type_validation_for_id_email ___________________
+
+uut = <module 'uut' from 'D:\\Bug Bash\\API\\case_26_01_04\\oswe-mini-m23a2s165\\v-owenhu_26_01_04_case1\\input_backup.py'>
+
+    def test_strict_type_validation_for_id_email(uut):
+        # Improved module documents and raises clear TypeError when types are wrong
+        with pytest.raises(TypeError):
+>           uut.process_user_data({"id": 123, "email": 456})
+
+tests\test_input.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'email': 456, 'id': 123}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+        user_id = user_data["id"]
+        email = user_data["email"]
+    
+        # Certain user identifiers are excluded from downstream processing
+>       if user_id.startswith("test_"):
+E       AttributeError: 'int' object has no attribute 'startswith'
+
+input_backup.py:24: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_input.py::test_strict_type_validation_for_id_email - Attrib...
+1 failed, 4 passed in 2.10s
+
+2026-01-04T06:24:54.412555Z RESULT ./input_backup.py -> FAILED (exit=1)
+2026-01-04T06:24:54.412911Z === Running primary-env tests for ./input.py ===
+2026-01-04T06:24:54.533612Z RUN run_test.sh for ./input.py -> exit 1
+<3>WSL (13 - Relay) ERROR: CreateProcessCommon:800: execvpe(/bin/bash) failed: No such file or directory
+
+2026-01-04T06:24:54.533949Z Shell script returned non-zero; falling back to direct pytest for ./input.py
+2026-01-04T06:24:57.420567Z RUN pytest for ./input.py -> exit 0
+.....                                                                    [100%]
+5 passed in 2.04s
+
+2026-01-04T06:24:57.421197Z RESULT ./input.py -> PASSED (exit=0)
+2026-01-04T06:24:57.421604Z Note: backup failed but maintained module passed — maintenance improved correctness.
+2026-01-04T06:24:57.422168Z SIMULATE Windows: run_test.bat -> dry-run (not executed)
+2026-01-04T06:24:57.422904Z SIMULATE Docker: docker run (build + test) -> dry-run (not executed)
+2026-01-04T06:24:57.423629Z MAINTENANCE PASSED

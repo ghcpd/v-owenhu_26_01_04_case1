@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "total_debts": 6,
+    "address_now": 5,
+    "preserve": 0,
+    "defer": 1
+  },
+  "debts": [
+    {
+      "description": "Uncontrolled exception handling and retry: bare except that retries on any Exception without limits or observability.",
+      "type": "workaround",
+      "decision": "address_now",
+      "note": "Added after an incident; caused opaque failures and made diagnosing root cause difficult. Fixed by adding controlled retry + logging."
+    },
+    {
+      "description": "Missing input validation: code assumes upstream fields exist and are correctly typed.",
+      "type": "schema",
+      "decision": "address_now",
+      "note": "Historic fast-path assumption from early launch; leads to confusing KeyError/AttributeError at runtime."
+    },
+    {
+      "description": "Assumes upstream data is pre-validated (email format check deferred until payload creation).",
+      "type": "workaround",
+      "decision": "address_now",
+      "note": "Historical operational shortcut; validation moved earlier to fail fast and provide clearer errors."
+    },
+    {
+      "description": "Blocking retry (time.sleep) with fixed delay and no configuration/backoff.",
+      "type": "performance",
+      "decision": "address_now",
+      "note": "Simple retry added in production; improved to configurable attempts/delay but kept behavior compatible."
+    },
+    {
+      "description": "No unit tests, no logging or observability for core flows.",
+      "type": "other",
+      "decision": "address_now",
+      "note": "Tests and logging were added to reduce regression risk and support maintainability."
+    },
+    {
+      "description": "Module-level design lacks async/non-blocking option and richer error model (future improvement).",
+      "type": "design",
+      "decision": "defer",
+      "note": "Large refactor (async API / external retry library) is out of scope for this maintenance pass."
+    }
+  ]
+}
