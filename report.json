@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "total_debts": 6,
+    "address_now": 5,
+    "preserve": 0,
+    "defer": 1
+  },
+  "debts": [
+    {
+      "description": "Unsafe dictionary access without key existence validation",
+      "type": "schema",
+      "decision": "address_now",
+      "note": "Original code directly accessed user_data['id'] and user_data['email'] without checking if keys exist, risking KeyError exceptions. This pattern was common in early product phases when data structure assumptions were implicit."
+    },
+    {
+      "description": "Type assumptions without validation",
+      "type": "schema",
+      "decision": "address_now",
+      "note": "Code assumed user_id was a string when calling .startswith() without type checking. This could fail silently or with confusing error messages if upstream data structure changed."
+    },
+    {
+      "description": "Overly broad exception handling",
+      "type": "workaround",
+      "decision": "address_now",
+      "note": "Bare 'except Exception' catches too many exception types including SystemExit and KeyboardInterrupt. This anti-pattern was introduced as a quick fix for occasional remote service failures without considering unintended side effects."
+    },
+    {
+      "description": "Weak email validation insufficient for production",
+      "type": "design",
+      "decision": "address_now",
+      "note": "Validation only checked for '@' character, far below RFC 5322 standards. This was adequate during early phases but now creates security and reliability concerns for production systems."
+    },
+    {
+      "description": "Fixed retry delay lacks configurability",
+      "type": "performance",
+      "decision": "address_now",
+      "note": "Hardcoded 1-second sleep in retry loop provided no flexibility for different failure scenarios. This worked for initial use cases but limits operational adaptability."
+    },
+    {
+      "description": "Contradictory validation documentation",
+      "type": "design",
+      "decision": "defer",
+      "note": "Comment states 'Upstream data is assumed to be pre-validated' but code performs email validation. This contradiction reflects evolving design assumptions. Can be deferred pending clarification of data contract with upstream systems."
+    }
+  ]
+}
