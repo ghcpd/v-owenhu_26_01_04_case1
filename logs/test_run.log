@@ -1,0 +1,77 @@
+User Processing Module - Automated Test Execution
+Environment: Windows
+OS Type: windows
+Python Version: 3.14.0
+Timestamp: 2026-01-04 13:28:01
+============================================================
+
+PRIMARY ENVIRONMENT TESTS
+------------------------------------------------------------
+
+pytest available: pytest 9.0.2
+[2026-01-04 13:28:02] Testing original implementation (input_backup.py)
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.0.2, pluggy-1.6.0 -- D:\Bug Bash\API\case_26_01_04\Claude-haiku-4.5\v-owenhu_26_01_04_case1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Bug Bash\API\case_26_01_04\Claude-haiku-4.5\v-owenhu_26_01_04_case1
+plugins: cov-7.0.0
+collecting ... collected 6 items
+
+test_input.py::TestInputBackup::test_backup_process_user_data_valid PASSED [ 16%]
+test_input.py::TestInputBackup::test_backup_process_user_data_test_user PASSED [ 33%]
+test_input.py::TestInputBackup::test_backup_missing_id_key PASSED        [ 50%]
+test_input.py::TestInputBackup::test_backup_missing_email_key PASSED     [ 66%]
+test_input.py::TestInputBackup::test_backup_invalid_email PASSED         [ 83%]
+test_input.py::TestInputBackup::test_backup_send_to_remote_service PASSED [100%]
+
+============================== 6 passed in 1.09s ==============================
+
+
+[2026-01-04 13:28:04] Testing refactored implementation (input.py)
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.0.2, pluggy-1.6.0 -- D:\Bug Bash\API\case_26_01_04\Claude-haiku-4.5\v-owenhu_26_01_04_case1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Bug Bash\API\case_26_01_04\Claude-haiku-4.5\v-owenhu_26_01_04_case1
+plugins: cov-7.0.0
+collecting ... collected 12 items
+
+test_input.py::TestInputRefactored::test_refactored_process_user_data_valid PASSED [  8%]
+test_input.py::TestInputRefactored::test_refactored_process_user_data_test_user PASSED [ 16%]
+test_input.py::TestInputRefactored::test_refactored_missing_id_key PASSED [ 25%]
+test_input.py::TestInputRefactored::test_refactored_missing_email_key PASSED [ 33%]
+test_input.py::TestInputRefactored::test_refactored_invalid_user_id_type PASSED [ 41%]
+test_input.py::TestInputRefactored::test_refactored_invalid_email_format_no_at PASSED [ 50%]
+test_input.py::TestInputRefactored::test_refactored_invalid_email_format_at_only PASSED [ 58%]
+test_input.py::TestInputRefactored::test_refactored_valid_email_formats PASSED [ 66%]
+test_input.py::TestInputRefactored::test_refactored_is_valid_email_function PASSED [ 75%]
+test_input.py::TestInputRefactored::test_refactored_configurable_retry_delay PASSED [ 83%]
+test_input.py::TestInputRefactored::test_refactored_send_to_remote_service PASSED [ 91%]
+test_input.py::TestInputRefactored::test_refactored_send_to_remote_service_invalid_email PASSED [100%]
+
+============================= 12 passed in 0.07s ==============================
+
+
+[2026-01-04 13:28:05] PRIMARY ENVIRONMENT: All tests PASSED
+
+OTHER ENVIRONMENTS - SIMULATION/DRY-RUN
+------------------------------------------------------------
+
+Windows Environment Simulation:
+  Script: run_test.bat
+  Status: Would execute batch file (skipped in current environment)
+  Expected output: Test results from pytest
+
+Docker Environment Simulation:
+  Script: Dockerfile + run_test.sh
+  Status: Would build and run Docker container (skipped in current environment)
+  Expected output: Test results from pytest in containerized environment
+
+Linux/macOS Environment Simulation:
+  Script: run_test.sh
+  Status: Would execute shell script (skipped in current environment)
+  Expected output: Test results from pytest
+
+============================================================
+[2026-01-04 13:28:05] Test run completed
+
+MAINTENANCE PASSED
