@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "total_debts": 6,
+    "address_now": 5,
+    "preserve": 0,
+    "defer": 1
+  },
+  "debts": [
+    {
+      "description": "Missing and unsafe input validation (KeyError/AttributeError on malformed inputs)",
+      "type": "schema",
+      "decision": "address_now",
+      "note": "Upstream assumed data is always present; added in early ingestion stages. Caused production incidents when inputs changed."
+    },
+    {
+      "description": "Naive retry logic: bare except, fixed 1 retry, blocking sleep",
+      "type": "workaround",
+      "decision": "address_now",
+      "note": "Quick fix added after transient failures; lacks backoff and limits, and is hard to test."
+    },
+    {
+      "description": "Poor error signaling and observability (no logging, unclear exception types)",
+      "type": "design",
+      "decision": "address_now",
+      "note": "Added during rapid development; made debugging in production slower."
+    },
+    {
+      "description": "Hard-coded magic values (e.g. test_ prefix, assumed upstream validation)",
+      "type": "design",
+      "decision": "address_now",
+      "note": "Convenient at launch but should be configurable for testing and future requirements."
+    },
+    {
+      "description": "No unit tests or CI artifacts for this module",
+      "type": "other",
+      "decision": "address_now",
+      "note": "Module remained untested while other subsystems gained coverage."
+    },
+    {
+      "description": "Synchronous network call placeholder without async or timeout support",
+      "type": "performance",
+      "decision": "defer",
+      "note": "Architectural change (async/timeouts) is larger than this maintenance window — defer to roadmap."
+    }
+  ]
+}
