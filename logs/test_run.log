@@ -1,0 +1,74 @@
+[2026-01-04T06:05:28.312413Z] Auto-test started on Windows
+[2026-01-04T06:05:28.312872Z] DRY-RUN primary tests for input_backup.py (simulated)
+[2026-01-04T06:05:28.313171Z] DRY-RUN primary tests for input.py (simulated)
+[2026-01-04T06:05:28.313442Z] MAINTENANCE FAILED
+[2026-01-04T06:06:55.323968Z] Auto-test started on Windows
+[2026-01-04T06:06:55.324414Z] DRY-RUN primary tests for input_backup.py (simulated)
+[2026-01-04T06:06:55.324872Z] RUN: cmd /c run_test.bat
+[2026-01-04T06:06:58.247715Z] Running tests for input_backup.py
+...FF                                                                    [100%]
+================================== FAILURES ===================================
+____________________ test_missing_fields_raise_valueerror _____________________
+
+    def test_missing_fields_raise_valueerror():
+        """This is a regression test: original implementation raised KeyError here."""
+        mod = load_module(TARGET_FILE)
+        with pytest.raises(ValueError):
+>           mod.process_user_data({"id": "user_3"})
+
+tests\test_input.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'id': 'user_3'}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+        user_id = user_data["id"]
+>       email = user_data["email"]
+E       KeyError: 'email'
+
+input_backup.py:25: KeyError
+_____________________ test_non_string_id_raises_typeerror _____________________
+
+    def test_non_string_id_raises_typeerror():
+        mod = load_module(TARGET_FILE)
+        with pytest.raises(TypeError):
+>           mod.process_user_data({"id": None, "email": "a@b.com"})
+
+tests\test_input.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'email': 'a@b.com', 'id': None}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+        user_id = user_data["id"]
+        email = user_data["email"]
+    
+        # Certain user identifiers are excluded from downstream processing
+>       if user_id.startswith("test_"):
+E       AttributeError: 'NoneType' object has no attribute 'startswith'
+
+input_backup.py:28: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_input.py::test_missing_fields_raise_valueerror - KeyError: ...
+FAILED tests/test_input.py::test_non_string_id_raises_typeerror - AttributeEr...
+2 failed, 3 passed in 1.11s
+
+[2026-01-04T06:06:58.248204Z] EXIT CODE: 1
+[2026-01-04T06:06:58.248490Z] DRY-RUN primary tests for input.py (simulated)
+[2026-01-04T06:06:58.248909Z] RUN: cmd /c run_test.bat
+[2026-01-04T06:06:59.129592Z] Running tests for input.py
+.....                                                                    [100%]
+5 passed in 0.04s
+
+[2026-01-04T06:06:59.129961Z] EXIT CODE: 0
+[2026-01-04T06:06:59.130379Z] MAINTENANCE PASSED
