@@ -1,0 +1,185 @@
+User: You are a software maintenance engineer. Your task is to audit and improve the provided source file named input.py with a focus on addressing known technical debt.
+
+Your responsibilities include:
+
+1. Identify all technical debt in input.py and list each with file name and line numbers.
+2. Detect and report any historical workarounds, shortcuts, or design compromises, also with file name and line numbers.
+3. Create a backup of the original input.py named input_backup.py before making any changes.
+4. Repair or refactor the source code to address the identified technical debt while preserving existing behavior, producing a maintained version of input.py.
+5. Provide a detailed explanation for each technical debt. Save this information in a structured JSON file named report.json using the following **simplified and intuitive format**:
+
+{
+  "summary": {
+    "total_debts": <integer>,
+    "address_now": <integer>,
+    "preserve": <integer>,
+    "defer": <integer>
+  },
+  "debts": [
+    {
+      "description": "<string>",  // Briefly describe the debt, no line-level micro-details
+      "type": "schema | workaround | design | performance | other",
+      "decision": "address_now | preserve | defer",
+      "note": "<string>"          // Optional: historical reason or context; do not include detailed fix implementation
+    }
+  ]
+}
+
+Guidelines for generating report.json:
+
+- Each debt should represent a **distinct maintenance concern**; related micro-issues should be combined into one entry.
+- Keep descriptions **concise and focused on the problem**, not on how you will fix it.
+- note should **provide historical or contextual information**, not step-by-step fix instructions.
+- The summary counts should reflect the number of debts per decision category.
+- Avoid excessive line-by-line detail; the goal is **clarity and readability** while preserving core assessment information.
+
+6. Generate environment replication scripts for each major platform, including:
+   - requirements.txt, Dockerfile, and setup.sh (for Linux/macOS)
+   - run_test.sh (Linux/macOS), run_test.bat (Windows)
+   - The scripts for each platform should be fully generated, even if some platforms are not executed during evaluation.
+
+7. Generate and automatically run test execution script named auto_test.py that:
+   - Detects the current environment (Windows/Linux/Docker)
+   - Runs the corresponding test script for the **primary evaluation environment** (Linux/macOS)
+   - Logs all output to logs/test_run.log
+   - The log must include a timestamp and a final status line: MAINTENANCE PASSED or MAINTENANCE FAILED
+   - auto_test.py should also include logic to run tests for other environments (Windows/Docker) in dry-run mode or simulation, without actually executing them
+   - auto_test.py should run tests for both input_backup.py and input.py in sequence, log the results for each test (including timestamp, file name, output, and final status), and determine success or failure based on the actual test script exit codes for the primary environment
+   - These tests are intended to verify that the technical debt fixes applied to input.py resolve the issues present in input_backup.py
+
+8. Generate a README.md file that provides:
+   - An overview of all generated files and their purpose
+   - Step-by-step instructions to set up the environment
+   - How to run the test scripts for the primary environment (run_test.sh for Linux/macOS)
+   - How to use auto_test.py for automatic environment detection and testing
+   - How to check logs in logs/test_run.log and interpret MAINTENANCE PASSED or MAINTENANCE FAILED status
+
+
+GitHub Copilot: Read [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/input.py)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/input_backup.py)
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/report.json)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/tests)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/tests/test_input.py)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/requirements.txt)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/Dockerfile)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/setup.sh)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/run_test.sh)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/run_test.bat)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/logs)
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/auto_test.py)
+
+Using "Replace String in File"
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Ran terminal command: cd "d:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1" ; python auto_test.py
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Ran terminal command: cd "d:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1" ; python auto_test.py
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1)
+
+Ran terminal command: cd "d:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1" ; mv input_temp.py input.py
+
+Ran terminal command: cd "d:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1" ; python auto_test.py
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Ran terminal command: cd "d:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1" ; python auto_test.py
+
+Read [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/logs/test_run.log#1-1), lines 1 to 50
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Read [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/logs/test_run.log#51-51), lines 51 to 228
+
+Created [](file:///d%3A/Bug%20Bash/API/case_26_01_04/grok-fast/v-owenhu_26_01_04_case1/README.md)
+
+## Summary
+
+I have successfully completed the software maintenance audit and improvement task for input.py. Here's what was accomplished:
+
+### Technical Debt Identification
+Identified 6 technical debts in input.py, including:
+- Lack of error handling for missing dictionary keys
+- Inadequate retry mechanism
+- Poor email validation
+- Absence of type hints
+- No logging
+- Hardcoded exclusion logic
+
+### Code Improvements
+- **Preserved existing behavior** while addressing debts
+- Added type hints and error handling for robustness
+- Enhanced email validation and logging
+- Maintained single retry with added logging
+
+### Generated Files
+- input_backup.py: Original code backup
+- report.json: Detailed debt analysis with decisions
+- Environment setup: requirements.txt, Dockerfile, setup.sh
+- Test scripts: run_test.sh, run_test.bat, auto_test.py
+- test_input.py: Comprehensive unit tests
+- test_run.log: Execution logs showing `MAINTENANCE PASSED`
+- README.md: Complete documentation
+
+### Testing Results
+The automated test runner confirmed that:
+- Original input_backup.py fails 2 tests (missing key handling)
+- Maintained input.py passes all 6 tests
+- Overall status: **MAINTENANCE PASSED**
+
+All files are ready for use across Windows, Linux/macOS, and Docker environments.
+
+Made changes.

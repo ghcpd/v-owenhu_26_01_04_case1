@@ -1,0 +1,227 @@
+2026-01-04 13:36:01.547481 - Starting auto test on Windows
+2026-01-04 13:36:01.547521 - Testing actual for input_backup.py
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-7.4.3, pluggy-1.6.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1
+plugins: cov-4.1.0
+collecting ... collected 6 items
+
+tests/test_input.py::test_process_normal_user PASSED                     [ 16%]
+tests/test_input.py::test_process_test_user PASSED                       [ 33%]
+tests/test_input.py::test_missing_id FAILED                              [ 50%]
+tests/test_input.py::test_missing_email FAILED                           [ 66%]
+tests/test_input.py::test_invalid_email PASSED                           [ 83%]
+tests/test_input.py::test_invalid_email_no_at PASSED                     [100%]
+
+================================== FAILURES ===================================
+_______________________________ test_missing_id _______________________________
+
+    def test_missing_id():
+        data = {"email": "user@example.com"}
+        with pytest.raises(ValueError, match="Missing required field"):
+>           process_user_data(data)
+
+tests\test_input.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'email': 'user@example.com'}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+>       user_id = user_data["id"]
+E       KeyError: 'id'
+
+input.py:20: KeyError
+_____________________________ test_missing_email ______________________________
+
+    def test_missing_email():
+        data = {"id": "123"}
+        with pytest.raises(ValueError, match="Missing required field"):
+>           process_user_data(data)
+
+tests\test_input.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'id': '123'}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+        user_id = user_data["id"]
+>       email = user_data["email"]
+E       KeyError: 'email'
+
+input.py:21: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_input.py::test_missing_id - KeyError: 'id'
+FAILED tests/test_input.py::test_missing_email - KeyError: 'email'
+========================= 2 failed, 4 passed in 2.18s =========================
+Status for input_backup.py: FAILED
+2026-01-04 13:36:05.910468 - Testing actual for input.py
+2026-01-04 13:36:13.648470 - Starting auto test on Windows
+2026-01-04 13:36:13.648541 - Testing actual for input_backup.py
+2026-01-04 13:36:19.981418 - Starting auto test on Windows
+2026-01-04 13:36:19.981456 - Testing actual for input_backup.py
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-7.4.3, pluggy-1.6.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1
+plugins: cov-4.1.0
+collecting ... collected 6 items
+
+tests/test_input.py::test_process_normal_user PASSED                     [ 16%]
+tests/test_input.py::test_process_test_user PASSED                       [ 33%]
+tests/test_input.py::test_missing_id FAILED                              [ 50%]
+tests/test_input.py::test_missing_email FAILED                           [ 66%]
+tests/test_input.py::test_invalid_email PASSED                           [ 83%]
+tests/test_input.py::test_invalid_email_no_at PASSED                     [100%]
+
+================================== FAILURES ===================================
+_______________________________ test_missing_id _______________________________
+
+    def test_missing_id():
+        data = {"email": "user@example.com"}
+        with pytest.raises(ValueError, match="Missing required field"):
+>           process_user_data(data)
+
+tests\test_input.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'email': 'user@example.com'}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+>       user_id = user_data["id"]
+E       KeyError: 'id'
+
+input.py:20: KeyError
+_____________________________ test_missing_email ______________________________
+
+    def test_missing_email():
+        data = {"id": "123"}
+        with pytest.raises(ValueError, match="Missing required field"):
+>           process_user_data(data)
+
+tests\test_input.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'id': '123'}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+        user_id = user_data["id"]
+>       email = user_data["email"]
+E       KeyError: 'email'
+
+input.py:21: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_input.py::test_missing_id - KeyError: 'id'
+FAILED tests/test_input.py::test_missing_email - KeyError: 'email'
+========================= 2 failed, 4 passed in 2.11s =========================
+Status for input_backup.py: FAILED
+2026-01-04 13:36:23.007386 - Testing actual for input.py
+2026-01-04 13:36:28.443067 - Starting auto test on Windows
+2026-01-04 13:36:28.443102 - Testing actual for input_backup.py
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-7.4.3, pluggy-1.6.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1
+plugins: cov-4.1.0
+collecting ... collected 6 items
+
+tests/test_input.py::test_process_normal_user PASSED                     [ 16%]
+tests/test_input.py::test_process_test_user PASSED                       [ 33%]
+tests/test_input.py::test_missing_id FAILED                              [ 50%]
+tests/test_input.py::test_missing_email FAILED                           [ 66%]
+tests/test_input.py::test_invalid_email PASSED                           [ 83%]
+tests/test_input.py::test_invalid_email_no_at PASSED                     [100%]
+
+================================== FAILURES ===================================
+_______________________________ test_missing_id _______________________________
+
+    def test_missing_id():
+        data = {"email": "user@example.com"}
+        with pytest.raises(ValueError, match="Missing required field"):
+>           process_user_data(data)
+
+tests\test_input.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'email': 'user@example.com'}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+>       user_id = user_data["id"]
+E       KeyError: 'id'
+
+input.py:20: KeyError
+_____________________________ test_missing_email ______________________________
+
+    def test_missing_email():
+        data = {"id": "123"}
+        with pytest.raises(ValueError, match="Missing required field"):
+>           process_user_data(data)
+
+tests\test_input.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user_data = {'id': '123'}
+
+    def process_user_data(user_data):
+        """
+        user_data: dict loaded from an external source.
+        """
+    
+        # Access fields expected to be present in upstream data
+        user_id = user_data["id"]
+>       email = user_data["email"]
+E       KeyError: 'email'
+
+input.py:21: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_input.py::test_missing_id - KeyError: 'id'
+FAILED tests/test_input.py::test_missing_email - KeyError: 'email'
+========================= 2 failed, 4 passed in 2.12s =========================
+Status for input_backup.py: FAILED
+2026-01-04 13:36:31.401296 - Testing actual for input.py
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-7.4.3, pluggy-1.6.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Bug Bash\API\case_26_01_04\grok-fast\v-owenhu_26_01_04_case1
+plugins: cov-4.1.0
+collecting ... collected 6 items
+
+tests/test_input.py::test_process_normal_user PASSED                     [ 16%]
+tests/test_input.py::test_process_test_user PASSED                       [ 33%]
+tests/test_input.py::test_missing_id PASSED                              [ 50%]
+tests/test_input.py::test_missing_email PASSED                           [ 66%]
+tests/test_input.py::test_invalid_email PASSED                           [ 83%]
+tests/test_input.py::test_invalid_email_no_at PASSED                     [100%]
+
+============================== 6 passed in 2.05s ==============================
+Status for input.py: PASSED
+2026-01-04 13:36:34.321619 - Simulating test for Linux
+Simulated: Linux tests passed
+2026-01-04 13:36:34.321629 - Simulating test for Docker
+Simulated: Docker tests passed
+2026-01-04 13:36:34.321632 - MAINTENANCE PASSED

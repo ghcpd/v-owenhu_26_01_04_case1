@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "total_debts": 6,
+    "address_now": 5,
+    "preserve": 1,
+    "defer": 0
+  },
+  "debts": [
+    {
+      "description": "Lack of error handling for missing keys in user_data dictionary",
+      "type": "design",
+      "decision": "address_now",
+      "note": "Added try-except to raise ValueError for missing fields"
+    },
+    {
+      "description": "Inadequate retry mechanism with hardcoded sleep and single retry",
+      "type": "performance",
+      "decision": "address_now",
+      "note": "Added logging for retry attempts; preserved single retry to maintain behavior"
+    },
+    {
+      "description": "Crude email validation only checking for '@' symbol",
+      "type": "design",
+      "decision": "address_now",
+      "note": "Enhanced validation to check for domain dot while keeping ValueError"
+    },
+    {
+      "description": "Absence of type hints for function parameters and return types",
+      "type": "other",
+      "decision": "address_now",
+      "note": "Added type annotations for better code clarity"
+    },
+    {
+      "description": "No logging for errors and successful operations",
+      "type": "other",
+      "decision": "address_now",
+      "note": "Introduced logging for warnings and info messages"
+    },
+    {
+      "description": "Hardcoded exclusion of test user IDs",
+      "type": "workaround",
+      "decision": "preserve",
+      "note": "Intentional business logic to skip test users"
+    }
+  ]
+}
